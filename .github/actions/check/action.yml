@@ -1,0 +1,13 @@
+name: MetaEngine drift check
+description: Compare committed generated files with the output of the repository's pinned MetaEngine CLI
+inputs:
+  working-directory:
+    description: Directory containing metaengine.json and the restored local MetaEngine CLI
+    default: .
+runs:
+  using: composite
+  steps:
+    - name: Check generated files
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: ./node_modules/.bin/metaengine check
