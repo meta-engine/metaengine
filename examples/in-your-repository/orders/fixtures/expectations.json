@@ -1,0 +1,46 @@
+{
+  "schema": "metaengine-in-your-repository/v1",
+  "kind": "fixture",
+  "exampleId": "orders",
+  "distribution": "v1",
+  "targets": ["csharp-httpclient", "typescript-fetch", "dart-dio"],
+  "operation": {
+    "method": "GET",
+    "path": "/orders/{id}",
+    "operationId": "getOrder"
+  },
+  "change": {
+    "from": "v1",
+    "to": "v2",
+    "addedParameter": {
+      "name": "region",
+      "in": "query",
+      "required": true,
+      "schema": { "type": "string" }
+    }
+  },
+  "responseFixture": {
+    "path": "order-ord-17.json",
+    "sha256": "66b35c93c99e323d422c6c70dd1bf7e6afa1ee5fc91a10e9b2759b4eea3d5c88"
+  },
+  "revisions": {
+    "v1": {
+      "infoVersion": "1.0.0",
+      "input": {
+        "path": "v1/openapi.json",
+        "sha256": "8a3591cb66ef2b3551ac57cfef9e1f0ffec04dac942c2b88f57cfb2f31db2faa"
+      },
+      "request": { "method": "GET", "path": "/orders/ORD-17" },
+      "response": { "status": 200, "contentType": "application/json", "decoded": { "id": "ORD-17" } }
+    },
+    "v2": {
+      "infoVersion": "2.0.0",
+      "input": {
+        "path": "v2/openapi.json",
+        "sha256": "00f627c94ee10119d33e2b2952b8cf8ae4e1c204487f2ab9a4c382a6380add7a"
+      },
+      "request": { "method": "GET", "path": "/orders/ORD-17?region=eu" },
+      "response": { "status": 200, "contentType": "application/json", "decoded": { "id": "ORD-17" } }
+    }
+  }
+}

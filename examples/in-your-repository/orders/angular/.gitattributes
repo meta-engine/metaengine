@@ -1,0 +1,2 @@
+contracts/** text eol=lf
+src/api/generated/** -text whitespace=cr-at-eol

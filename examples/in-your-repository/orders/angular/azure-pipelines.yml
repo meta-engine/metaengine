@@ -1,0 +1,17 @@
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: UseNode@1
+    inputs:
+      version: '24.18.0'
+  - bash: npm ci --ignore-scripts --no-audit --no-fund
+    displayName: Restore locked dependencies
+  - bash: ./node_modules/.bin/metaengine check
+    displayName: Check generated Angular Orders client
+  - bash: npm run typecheck
+    displayName: Compile the caller

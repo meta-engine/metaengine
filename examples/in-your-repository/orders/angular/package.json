@@ -1,0 +1,22 @@
+{
+  "name": "metaengine-orders-angular",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.18.0"
+  },
+  "scripts": {
+    "generate": "metaengine generate",
+    "check": "metaengine check",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@angular/common": "20.3.35",
+    "@angular/core": "20.3.35",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "metaengine": "0.1.1",
+    "typescript": "5.9.3"
+  }
+}

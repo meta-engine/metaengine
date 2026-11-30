@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/metaengine/contracts/schema/config.schema.json",
+  "version": 1,
+  "targets": [
+    {
+      "target": "openapi/angular",
+      "runner": "metaengine-openapi-angular@0.1.1",
+      "input": "contracts/orders.openapi.json",
+      "output": "src/api/generated"
+    }
+  ]
+}
