@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "metaengine": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@metaengine/mcp-server@1.7.0"],
+      "tools": ["*"]
+    }
+  }
+}

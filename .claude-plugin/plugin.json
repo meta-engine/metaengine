@@ -1,0 +1,10 @@
+{
+  "name": "metaengine",
+  "version": "0.1.0",
+  "description": "Generate Angular and C# HttpClient clients with pinned MetaEngine tools. Includes offline CLI instructions and hosted MCP setup for Node.js 20 or later.",
+  "author": {
+    "name": "MetaEngine",
+    "url": "https://www.metaengine.eu"
+  },
+  "homepage": "https://www.metaengine.eu"
+}
