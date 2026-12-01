@@ -4,7 +4,7 @@
   "targets": [
     {
       "target": "openapi/angular",
-      "runner": "metaengine-openapi-angular@0.1.1",
+      "runner": "metaengine-openapi-angular@0.1.2",
       "input": "contracts/orders.openapi.json",
       "output": "src/api/generated"
     }

@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 
 const DOTNET_DOWNLOAD = "https://dotnet.microsoft.com/download/dotnet/8.0";
 
-// Both pinned generators target net8.0 with the default roll-forward policy, so only an 8.x runtime satisfies them.
+// The pinned C# tool needs the .NET 8 runtime. Angular uses a self-contained native runner.
 const targets = {
   angular: {
-    package: "@metaengine/openapi-angular@1.5.0",
-    needs: [{ tool: "node", minMajor: 18 }, { tool: "npm" }, { tool: "dotnet-sdk" }, { dotnetRuntimeMajor: 8 }],
+    package: "@metaengine/openapi-angular@1.5.2",
+    needs: [{ tool: "node", minMajor: 18 }, { tool: "npm" }],
   },
   csharp: {
     package: "MetaEngine.CSharp.OpenApi.HttpClient.Tool 1.1.0",

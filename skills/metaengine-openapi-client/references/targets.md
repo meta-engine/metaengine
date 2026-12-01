@@ -4,13 +4,13 @@ Keep the package version and generator options with the contract so a later run 
 
 ## Angular
 
-Package `@metaengine/openapi-angular` **1.5.0**. It needs Node.js 18 or later, npm, a .NET SDK resolvable by `dotnet --version` and the .NET 8 runtime. The wrapper checks the SDK and the generator uses the .NET 8 runtime.
+Package `@metaengine/openapi-angular` **1.5.2**. It needs Node.js 18 or later and npm. The first run downloads and verifies the self-contained Angular runner for the current platform.
 
 ```sh
-npx --yes @metaengine/openapi-angular@1.5.0 <spec-file> <output-dir>
+npx --yes @metaengine/openapi-angular@1.5.2 <spec-file> <output-dir>
 ```
 
-The first invocation downloads the npm package and its dependencies. Run `npx @metaengine/openapi-angular@1.5.0 --help` for the options supported by this version, including `--include-tags`, `--documentation`, `--inject-function`, `--http-resource` and `--clean`.
+The first invocation downloads the npm package and its dependencies. Run `npx @metaengine/openapi-angular@1.5.2 --help` for the options supported by this version, including `--include-tags`, `--documentation`, `--inject-function`, `--http-resource` and `--clean`.
 
 ## C# HttpClient
 

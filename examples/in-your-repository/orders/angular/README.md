@@ -2,7 +2,7 @@
 
 This example starts with a committed client for `GET /orders/{id}`. Orders v2 adds a required `region` query parameter. The check reports drift, regeneration updates the client signature, and TypeScript points to the handwritten call you need to change.
 
-Use Node.js 24.18.0 and npm. The example pins @metaengine/cli@0.1.1 in its lockfile. On first use the CLI installs the self-contained Angular runner and verifies its checksum. After npm dependencies and the runner are installed, generation and checks with local contracts work offline.
+Use Node.js 24.18.0 and npm. The example pins @metaengine/cli@0.1.2 in its lockfile. On first use the CLI installs the self-contained Angular runner and verifies its checksum. After npm dependencies and the runner are installed, generation and checks with local contracts work offline.
 
 ## Generate and commit
 

@@ -1,13 +1,13 @@
 # Offline generation and drift checks
 
-Use this route for a repository that pins the flagship CLI `@metaengine/cli@0.1.1`. The CLI requires Node.js 18.17 or later. The native Angular runner is self-contained and distributed separately for each supported platform.
+Use this route for a repository that pins the flagship CLI `@metaengine/cli@0.1.2`. The CLI requires Node.js 18.17 or later. The native Angular runner is self-contained and distributed separately for each supported platform.
 
 ## Prepare while connected
 
-For a new npm-based project, install the exact CLI as a development dependency after the release is available. In an existing project, use its lockfile and confirm the installed version is `0.1.1`.
+For a new npm-based project, install the exact CLI as a development dependency after the release is available. In an existing project, use its lockfile and confirm the installed version is `0.1.2`.
 
 ```sh
-npm install --save-dev --save-exact @metaengine/cli@0.1.1
+npm install --save-dev --save-exact @metaengine/cli@0.1.2
 ```
 
 Keep the project's existing `metaengine.json`. To set up a new Angular target, use the project's local OpenAPI contract and an output directory reserved for generated code. For example:

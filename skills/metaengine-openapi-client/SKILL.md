@@ -3,7 +3,7 @@ name: metaengine-openapi-client
 description: Generate or refresh an Angular or C# HttpClient client from an OpenAPI file with a pinned MetaEngine generator. Check prerequisites, verify the output with the repository's compiler, or set up hosted MetaEngine MCP.
 license: MIT
 metadata:
-  generators: "@metaengine/openapi-angular 1.5.0, MetaEngine.CSharp.OpenApi.HttpClient.Tool 1.1.0"
+  generators: "@metaengine/openapi-angular 1.5.2, MetaEngine.CSharp.OpenApi.HttpClient.Tool 1.1.0"
 ---
 
 # MetaEngine OpenAPI client
@@ -20,7 +20,7 @@ Run `--clean` only when the output directory holds generated files exclusively. 
 
 ## Use the flagship CLI offline
 
-For a repository using the pinned `@metaengine/cli@0.1.1` CLI, see [Offline generation and drift checks](references/offline-cli.md). Offline use requires the CLI and matching native runner to be in place before disconnecting.
+For a repository using the pinned `@metaengine/cli@0.1.2` CLI, see [Offline generation and drift checks](references/offline-cli.md). Offline use requires the CLI and matching native runner to be in place before disconnecting.
 
 ## Use hosted MCP
 
