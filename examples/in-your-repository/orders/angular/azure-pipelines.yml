@@ -6,6 +6,8 @@ pool:
 steps:
   - checkout: self
     persistCredentials: false
+    # The whole history: the review compares the pull request source with its merge-base on the target branch.
+    fetchDepth: 0
   - task: UseNode@1
     inputs:
       version: '24.18.0'
@@ -13,5 +15,28 @@ steps:
     displayName: Restore locked dependencies
   - bash: ./node_modules/.bin/metaengine check
     displayName: Check generated Angular Orders client
+  # The review compares System.PullRequest.SourceCommitId with its merge-base on the target commit the merge
+  # was made from, never with the merge checkout itself. It records its exit status instead of failing, so the
+  # summary and the review directory are published before the status step fails the job.
+  - bash: |
+      set -eu
+      directory="$(mktemp -d "$AGENT_TEMPDIRECTORY/metaengine-review.XXXXXX")"
+      echo "##vso[task.setvariable variable=MetaEngineReviewDirectory]$directory"
+      status=0
+      ./node_modules/.bin/metaengine review --host azure --out "$directory" || status=$?
+      echo "##vso[task.setvariable variable=MetaEngineReviewStatus]$status"
+    displayName: Review generated changes
+    condition: and(not(canceled()), eq(variables['Build.Reason'], 'PullRequest'))
+  - task: PublishPipelineArtifact@1
+    displayName: Keep the review directory
+    condition: and(not(canceled()), in(variables['MetaEngineReviewStatus'], '0', '1'))
+    inputs:
+      targetPath: $(MetaEngineReviewDirectory)
+      artifact: metaengine-review-$(System.JobAttempt)
+  - bash: exit "$REVIEW_STATUS"
+    displayName: Report the review status
+    condition: and(not(canceled()), in(variables['MetaEngineReviewStatus'], '1', '2'))
+    env:
+      REVIEW_STATUS: $(MetaEngineReviewStatus)
   - bash: npm run typecheck
     displayName: Compile the caller

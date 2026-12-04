@@ -1,9 +1,12 @@
 name: MetaEngine drift check
-description: Compare committed generated files with the output of the repository's pinned MetaEngine CLI
+description: Compare committed generated files with the output of the repository's pinned MetaEngine CLI and, on a pull request, review how it changes them
 inputs:
   working-directory:
     description: Directory containing metaengine.json and the restored local MetaEngine CLI
     default: .
+  review-artifact:
+    description: Name of the artifact that keeps the pull request review directory. Give each use of this Action in one workflow run its own name.
+    default: metaengine-review
 runs:
   using: composite
   steps:
@@ -11,3 +14,31 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       run: ./node_modules/.bin/metaengine check
+    # The review compares the pull request's head commit from the event with its merge-base on the event's
+    # base commit, never with the merge commit actions/checkout made; it needs the history to that merge-base.
+    # It records its exit status instead of failing, so the summary and the review directory are published
+    # before the status step below fails the job.
+    - name: Review generated changes
+      id: review
+      if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        directory="$(mktemp -d "$RUNNER_TEMP/metaengine-review.XXXXXX")"
+        echo "directory=$directory" >> "$GITHUB_OUTPUT"
+        status=0
+        ./node_modules/.bin/metaengine review --host github --out "$directory" || status=$?
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+    - name: Keep the review directory
+      if: ${{ !cancelled() && (steps.review.outputs.status == '0' || steps.review.outputs.status == '1') }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: ${{ inputs.review-artifact }}
+        path: ${{ steps.review.outputs.directory }}
+        if-no-files-found: error
+    - name: Report the review status
+      if: ${{ !cancelled() && steps.review.outputs.status != '' && steps.review.outputs.status != '0' }}
+      shell: bash
+      env:
+        REVIEW_STATUS: ${{ steps.review.outputs.status }}
+      run: exit "$REVIEW_STATUS"
