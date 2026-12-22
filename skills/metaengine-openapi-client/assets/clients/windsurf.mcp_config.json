@@ -2,7 +2,7 @@
   "mcpServers": {
     "metaengine": {
       "command": "npx",
-      "args": ["-y", "@metaengine/mcp-server@1.7.0"]
+      "args": ["-y", "@metaengine/mcp-server@1.8.0"]
     }
   }
 }
